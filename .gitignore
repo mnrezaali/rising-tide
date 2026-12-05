@@ -1,0 +1,14 @@
+data/raw/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+*.htpasswd
+auth/
+secrets/
+*.pem
+*_key
+*credentials*
+node_modules/
+.DS_Store

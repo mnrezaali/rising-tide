@@ -1,0 +1,18 @@
+The derived incident dataset in tide.json is licensed under CC BY-SA 4.0,
+because it adapts data from the AI Incident Database and the AIAAIC Repository,
+both used under CC BY-SA 4.0.
+
+The capability series in the same file is derived from Epoch AI, Data on AI
+Models, used under CC BY 4.0. Credit Epoch AI and the authors; see the README.
+
+world.json is derived from Natural Earth, public domain. Made with Natural
+Earth. Free vector and raster map data @ naturalearthdata.com.
+
+Internet-user figures in tide.json are derived from World Bank World
+Development Indicators, population (SP.POP.TOTL) and individuals using the
+Internet (IT.NET.USER.ZS), used under CC BY 4.0. Attribution: World Bank.
+For each country, the latest year that has both figures is used.
+
+Changes from the sources include deduplication, harm and country coding, a
+principles mapping, rewritten generic summaries, a simplified, projected map,
+and a reporting rate per million internet users.

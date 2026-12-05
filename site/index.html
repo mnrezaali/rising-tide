@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The Rising Tide</title>
+<meta name="description" content="Seventy years of AI capability, and the incidents that followed. A personal, experimental exploration of public data.">
+<meta name="author" content="Reza Ali">
+<meta property="og:title" content="The Rising Tide">
+<meta property="og:description" content="Seventy years of AI capability, and the incidents that followed. A personal, experimental exploration of public data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openlab.rezaali.my/rising-tide/">
+<meta property="og:image" content="https://openlab.rezaali.my/rising-tide/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Rising Tide">
+<meta name="twitter:description" content="Seventy years of AI capability, and the incidents that followed. A personal, experimental exploration of public data.">
+<meta name="twitter:image" content="https://openlab.rezaali.my/rising-tide/og.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="wave" aria-hidden="true"></canvas>
+<main id="stage">
+  <header class="top">
+    <div class="titles">
+      <h1>The Rising Tide <span class="badge">Experimental</span></h1>
+      <p class="sub">seventy years of AI capability, and the incidents that followed</p>
+    </div>
+    <section class="index" aria-live="polite">
+      <div class="index-row">
+        <div class="headline" id="headline"><span class="lead">Loading the tide</span></div>
+        <div class="ring-wrap" title="Mix of OECD AI Principles in view">
+          <canvas id="ring" width="88" height="88" aria-label="Principles ring"></canvas>
+        </div>
+      </div>
+      <div class="stats">
+        <div><span class="k">Year</span><span class="v" id="sYear">1950</span></div>
+        <div><span class="k">Incidents so far</span><span class="v" id="sCount">0</span></div>
+        <div><span class="k">Tide level</span><span class="v" id="sTide">Not yet</span></div>
+        <div class="wide"><span class="k">Fastest rising harm</span><span class="v" id="sRise">None yet</span></div>
+      </div>
+    </section>
+  </header>
+
+  <div id="mapWrap">
+    <svg id="map" role="img" aria-label="World map of reported AI incidents per million internet users"></svg>
+    <canvas id="dots"></canvas>
+    <div id="toast" role="status"></div>
+    <div class="capLabel" id="capLabel"></div>
+    <button type="button" id="poolLabel" hidden>No single country</button>
+    <div id="mapTip" hidden role="tooltip"></div>
+  </div>
+  <p class="map-caption">This shows where AI incidents get reported per internet user, not where harm happens. Blue does not mean a place is safe. English-language reporting skews the picture.</p>
+  <div class="legend" id="legend"></div>
+
+  <footer class="controls">
+    <div class="row1">
+      <button id="play" class="round" aria-label="Play">&#9654;</button>
+      <div class="speed" role="group" aria-label="Speed">
+        <button data-speed="1" class="on">1x</button><button data-speed="2">2x</button><button data-speed="4">4x</button>
+      </div>
+      <div class="region" role="group" aria-label="Region">
+        <button data-region="world" class="on">World</button><button data-region="asean">ASEAN</button><button data-region="malaysia">Malaysia</button>
+      </div>
+      <div class="colorMode" role="group" aria-label="Colour case cards by">
+        <button data-color="harm" class="on">Harm type</button><button data-color="principle">Principles lens</button>
+      </div>
+      <button id="changed" class="pill">What changed?</button>
+    </div>
+    <div class="track">
+      <canvas id="spark" aria-hidden="true"></canvas>
+      <input id="slider" type="range" min="0" max="1000" step="1" value="0" aria-label="Time">
+      <div class="ticks" id="ticks"></div>
+    </div>
+  </footer>
+</main>
+
+<!-- OPENER: edit the copy in this block only. -->
+<aside id="opener" class="opener" role="dialog" aria-labelledby="openerTitle">
+  <div class="opener-inner">
+    <p class="opener-kicker"><span class="badge">Experimental</span></p>
+    <h1 id="openerTitle">The Rising Tide</h1>
+    <p class="sub">Seventy years of AI capability, and the incidents that followed.</p>
+    <div class="opener-copy">
+      <p>I built this in an afternoon without writing a line of code. I described what I wanted to a team of AI agents, and they found the data, cleaned it, designed the page and put it online while I reviewed and steered.</p>
+      <p>Everything here is public. Nearly 4,000 reported AI incidents from two open databases, set against the growth in computing power used to train AI since 1950. Drag the slider, press play, and watch the tide come in.</p>
+      <p>The same tools that make AI incidents more common also made this page possible. That's the point worth sitting with.</p>
+      <p>This is an experiment. The data is incomplete, the categories are rough, and some details will be wrong. Treat it as a way to explore, not as an official count or assessment. These are reported incidents, so part of the rise reflects more attention, not only more harm. The curves moving together does not prove cause. Wider use of AI matters at least as much. The sources lean on English-language news, so some regions, including Malaysia and ASEAN, are likely undercounted. I don't own this data and can't vouch for its accuracy. <a href="#disclaimer">Full disclaimer below.</a></p>
+    </div>
+    <button type="button" class="opener-go" id="openerGo">Explore the tide</button>
+    <p class="fine opener-note">A personal exploration using public data. Not a product or position of AI Malaysia or any organisation.</p>
+  </div>
+</aside>
+
+<aside id="card" class="card" hidden>
+  <button class="close" id="cardClose" aria-label="Close">&times;</button>
+  <div class="chip" id="cChip"></div>
+  <div class="meta" id="cMeta"></div>
+  <p id="cText"></p>
+  <p class="principle-line" id="cPrin"></p>
+  <p class="outcome" id="cOutcome"></p>
+  <a id="cSrc" target="_blank" rel="noopener noreferrer"></a>
+  <p class="fine">Summaries are written from coded fields, not copied. Source records may name organisations or people; these cards do not.</p>
+</aside>
+
+<aside id="clist" class="card clist" hidden>
+  <button class="close" id="clistClose" aria-label="Close">&times;</button>
+  <div class="meta" id="clMeta"></div>
+  <h3 id="clTitle"></h3>
+  <p id="clRate"></p>
+  <div id="clList"></div>
+</aside>
+
+<aside id="turn" class="card turn" hidden>
+  <button class="close" id="turnClose" aria-label="Close">&times;</button>
+  <div class="meta" id="tMeta"></div>
+  <h3 id="tTitle"></h3>
+  <p id="tText"></p>
+  <button class="pill" id="tNext">Next turning point</button>
+</aside>
+
+<section class="notes">
+  <div class="col">
+    <h2>How we calculate this</h2>
+    <p id="howHeadline"></p>
+    <p><b>Tide level</b> compares incidents reported in the 12 months before the current date with the number reported across 2015.</p>
+    <p><b>Fastest rising harm</b> is the harm type with the biggest increase in reported incidents, comparing the latest 12 months with the 12 months before.</p>
+    <p><b>The capability tide</b> traces the largest AI training run reported up to each date, measured in computing operations and drawn on a log scale, so each step up is ten times bigger. It is an industry trend only, with no individual systems named.</p>
+    <p><b>The map</b> colours each country by reported incidents up to the slider date, per million internet users. Internet users are estimated from World Bank population (SP.POP.TOTL) and individuals using the Internet (IT.NET.USER.ZS), using the latest year that has both figures for that country. The colour scale is set from countries that have at least five reports by the end of the data, split into five equal groups, so a few large counts do not wash the rest out. A country with fewer than five reports at the current date, or with no reports, is shown in grey as not enough reports, never in blue. A country with five or more reports but no usable internet-user figure is also grey, and the tooltip says so. The colour is a reporting rate, not a measure of harm or safety, and no country is ranked or scored.</p>
+    <p><b>Harm types</b> come from each database's own tags where they exist, guided by the MIT AI Risk Repository domains, with simple keyword rules elsewhere. <b>Places</b> come from the record's stated jurisdiction or a country named in its title. Cases with no single country, or with more than one, gather in the ocean pool. Some records only give a year; those are spread evenly through that year.</p>
+    <p><b>Principles lens.</b> Case cards and the small legend can be switched to a reading of the <a href="https://oecd.ai/en/ai-principles" target="_blank" rel="noopener">OECD AI Principles</a>: Fairness (bias and discrimination); Transparency (deepfakes, scams and misinformation, including undisclosed AI); Privacy (data misuse and surveillance); and Robustness and safety (physical failures and security attacks). Residual harms are grouped with Fairness, under human-centred values. Accountability is used only where a source lists accountability as an issue and records no response and no legal or regulatory action. An empty field is not treated as proof that nobody answered. For the AI Incident Database, which does not record a response, cases are mapped by harm type. The line on each card is descriptive, not a verdict.</p>
+    <p>The sources lean on English-language news, so some regions, including Malaysia and ASEAN, are likely undercounted. The most recent months are still being added to the databases, so the latest figures run low. Milestone dates are approximate and described in general terms. No country is ranked or scored.</p>
+    <div class="disclaimer-embed"></div>
+  </div>
+  <div class="col">
+    <h2 id="disclaimer">Disclaimer</h2>
+    <div id="disclaimerBody">
+      <p>This is a personal, experimental project. It is not a product, publication or position of AI Malaysia, the Government of Malaysia or any other organisation.</p>
+      <p>The incident and capability data belong to their original publishers, credited below, and are used under their respective licences. I do not own the data.</p>
+      <p>I make no representations or warranties about the accuracy, completeness, timeliness or reliability of the data or of this page. Incident summaries are simplified and may contain errors. Country, date and category assignments are approximate. Inclusion of an incident does not imply any finding of fault, liability or wrongdoing by anyone.</p>
+      <p>This page is for general information and exploration only. It is not legal, policy, investment or professional advice. Do not rely on it for decisions. Check the original sources.</p>
+      <p>Use of this page is at your own risk. To the extent permitted by law, I accept no liability for any loss arising from its use.</p>
+      <p>If you spot an error, please let me know through the <a href="#feedback">feedback link</a>.</p>
+    </div>
+    <h2 id="feedback">Report an error or send feedback</h2>
+    <p>A public feedback form will be added here. It is not wired up yet, and this page does not publish a personal email address.</p>
+  </div>
+  <div class="col">
+    <h2>Sources and licences</h2>
+    <p>This page adapts public datasets. Changes include deduplication, harm and country coding, a principles mapping, and rewritten, generic incident summaries. The derived incident dataset is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, to meet the share-alike terms of the incident sources.</p>
+    <ul class="src">
+      <li><a href="https://incidentdatabase.ai" target="_blank" rel="noopener">AI Incident Database</a> by the Responsible AI Collaborative, weekly snapshot of the incidents, classifications and duplicates collections, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. See also the project's <a href="https://incidentdatabase.ai/terms-of-use/" target="_blank" rel="noopener">terms of use</a>. Report article text is not used.</li>
+      <li><a href="https://www.aiaaic.org/aiaaic-repository" target="_blank" rel="noopener">AIAAIC Repository</a>, Incidents sheet, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> and the project's <a href="https://www.aiaaic.org/aiaaic-repository/user-guide" target="_blank" rel="noopener">terms of use</a>, with attribution. This is a personal, non-commercial public-interest exploration.</li>
+      <li><a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch AI, Data on AI Models</a> (notable models). Epoch AI, 'Data on AI Models'. Published online at epoch.ai. Retrieved from https://epoch.ai/data/ai-models. Used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Only publication dates and training compute are kept, as an industry-wide trend. Accessed 5 Dec 2026.</li>
+      <li><a href="https://airisk.mit.edu" target="_blank" rel="noopener">MIT AI Risk Repository</a> domains, as applied in the AI Incident Database's MIT classifications.</li>
+      <li><a href="https://oecd.ai/en/ai-principles" target="_blank" rel="noopener">OECD AI Principles</a>, used as the frame for the principles lens.</li>
+      <li><a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank, World Development Indicators</a>: population (SP.POP.TOTL) and individuals using the Internet (IT.NET.USER.ZS). Used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. For each country, the latest year that has both figures is used. Attribution: World Bank.</li>
+      <li>Made with <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Free vector and raster map data @ naturalearthdata.com. Public domain. The outlines have been simplified and projected.</li>
+    </ul>
+    <p class="fine">A personal exploration using public data. Not a product or position of AI Malaysia or any organisation.</p>
+    <p class="fine" id="built"></p>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
